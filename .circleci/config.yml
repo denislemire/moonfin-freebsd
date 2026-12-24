@@ -10,7 +10,7 @@ jobs:
           name: Prepare a temporary upload for the local Electron package
           command: |
             set -eu
-            sudo env IGNORE_OSVERSION=yes pkg install -y py312-awscli2 1password-client2
+            sudo env IGNORE_OSVERSION=yes pkg install -y py312-botocore 1password-client2
             set +x
             export EHWS_S3_ENDPOINT=https://s3-seaweedfs.ehws.generic.business
             export EHWS_S3_BUCKET=ehws-freebsd-packages
