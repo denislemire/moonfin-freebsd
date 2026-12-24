@@ -14,12 +14,7 @@ jobs:
             set +x
             export EHWS_S3_ENDPOINT=https://s3-seaweedfs.ehws.generic.business
             export EHWS_S3_BUCKET=ehws-freebsd-packages
-            item="EhWS FreeBSD packages (SeaweedFS)"
-            AWS_ACCESS_KEY_ID=$(op item get "$item" --fields label=s3AccessKey --reveal)
-            AWS_SECRET_ACCESS_KEY=$(op item get "$item" --fields label=s3SecretKey --reveal)
-            export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
-            unset OP_SERVICE_ACCOUNT_TOKEN
-            python3.12 .circleci/upload.py
+            op vault list --format=json | python3.12 .circleci/upload.py
       - store_artifacts:
           path: upload.cms
 workflows:
