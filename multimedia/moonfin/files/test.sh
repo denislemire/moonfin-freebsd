@@ -18,7 +18,8 @@ export DISPLAY=":$(cat "$h/display")"
 launcher=$(realpath "$1")
 prefix=$(dirname "$(dirname "$launcher")")
 desktop-file-validate "$prefix/share/applications/moonfin.desktop"
-test -s "$prefix/share/icons/hicolor/512x512/apps/moonfin.png"
+grep -qx "Icon=moonfin" "$prefix/share/applications/moonfin.desktop"
+grep -q "<svg" "$prefix/share/icons/hicolor/scalable/apps/moonfin.svg"
 if ! env -i HOME="$h" XDG_RUNTIME_DIR="$h" DISPLAY="$DISPLAY" TMPDIR="$h" \
     PATH=/bin:/usr/bin:/usr/local/bin DBUS_SESSION_BUS_ADDRESS=disabled: \
     MOONFIN_SMOKE=1 timeout -k 3 90 "$launcher" >"$h/log" 2>&1 ||

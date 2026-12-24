@@ -3,7 +3,7 @@ set -eu
 files=$(dirname "$0")
 tree=$1/tree
 app=$tree/libexec/moonfin
-icons=$tree/share/icons/hicolor/512x512/apps
+icons=$tree/share/icons/hicolor/scalable/apps
 mkdir -p "$tree/bin" "$app/web" "$tree/share/applications" "$icons"
 tar -xf "$2" -C "$app/web"
 test -z "$(find "$app/web" -type l)"
@@ -12,7 +12,7 @@ sed -i '' 's/"pluginMode": true/"pluginMode": false/' "$app/web/config.json"
 sed -i '' '/serviceWorkerSettings: window.moonfinThemePreview/,/^  },/d' "$app/web/flutter_bootstrap.js"
 cp "$files/main.cjs" "$files/LICENSE" "$app/"
 cp "$files/moonfin.desktop" "$tree/share/applications/"
-cp "$app/web/icons/Icon-512.png" "$icons/moonfin.png"
+cp "$app/web/assets/assets/icons/moonfin_logo.svg" "$icons/moonfin.svg"
 cat > "$tree/bin/moonfin" <<LAUNCH
 #!/bin/sh
 prefix=\$(dirname "\$(dirname "\$(realpath "\$0")")")

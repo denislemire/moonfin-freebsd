@@ -2,7 +2,7 @@
 
 This unofficial FreeBSD 16 amd64 package runs [Moonfin Core 3.2.0](https://github.com/Moonfin-Client/Moonfin-Core/releases/tag/3.2.0)
 in system Electron. The package includes the Flutter web app, launcher, desktop
-entry and icon. Electron is a separate binary dependency. Playback depends on
+entry and upstream scalable SVG icon. Electron is a separate binary dependency. Playback depends on
 Chromium's codecs, your server's transcoding settings and browser access rules.
 Use an HTTPS media server when available.
 
@@ -12,8 +12,8 @@ Use the matching Electron package listed in `artifacts/build.txt`.
 
 ```sh
 (cd artifacts && sha256sum -c SHA256)
-pkg info -F artifacts/moonfin-3.2.0.pkg -d
-sudo pkg install -U ./artifacts/moonfin-3.2.0.pkg
+pkg info -F artifacts/moonfin-3.2.0_1.pkg -d
+sudo pkg install -U ./artifacts/moonfin-3.2.0_1.pkg
 moonfin
 ```
 
