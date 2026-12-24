@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Moonfin
+Comment=Play media from Jellyfin, Emby, Plex and Silo
+Exec=moonfin
+Icon=moonfin
+Terminal=false
+Categories=AudioVideo;Player;
+StartupWMClass=moonfin

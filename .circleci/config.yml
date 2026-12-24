@@ -1,27 +1,30 @@
 version: 2.1
 jobs:
-  prepare-electron-upload:
+  native-package:
     machine:
       image: freebsd-16-current
     resource_class: freebsd.pkg-small-demand
     steps:
       - checkout
       - run:
-          name: Prepare a temporary upload for the local Electron package
+          name: Prepare FreeBSD builder
+          no_output_timeout: 15m
           command: |
             set -eu
-            sudo env IGNORE_OSVERSION=yes pkg install -y py312-botocore 1password-client2
-            set +x
-            export EHWS_S3_ENDPOINT=https://s3-seaweedfs.ehws.generic.business
-            export EHWS_S3_BUCKET=ehws-freebsd-packages
-            op vault list --format=json | python3.12 .circleci/upload.py
+            uname -srm
+            sudo -n pkg install -y ca_root_nss curl desktop-file-utils xorg-vfbserver
+            sh .circleci/fetch-electron.sh
+            readlink /proc/self/exe >/dev/null || sudo -n mount -t procfs procfs /proc
+      - run:
+          name: Verify downloads, package and test Moonfin under Xvfb
+          command: sh .circleci/run.sh
       - store_artifacts:
-          path: upload.cms
+          path: artifacts
+          destination: desktop
 workflows:
-  prepare:
+  private-desktop:
     jobs:
-      - prepare-electron-upload:
-          context: ehws-1password-secrets
+      - native-package:
           filters:
             branches:
-              only: main
+              only: [main, ci/freebsd-native-package]

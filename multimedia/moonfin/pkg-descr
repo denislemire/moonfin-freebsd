@@ -1,0 +1,2 @@
+Moonfin is a Flutter media client for Jellyfin, Emby, Plex and Silo.
+This package runs the standalone web release in FreeBSD Electron.
