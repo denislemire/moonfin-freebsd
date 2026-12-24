@@ -1,0 +1,29 @@
+version: 2.1
+jobs:
+  prepare-electron-upload:
+    machine:
+      image: freebsd-16-current
+    resource_class: freebsd.pkg-small-demand
+    steps:
+      - checkout
+      - run:
+          name: Prepare a temporary upload for the local Electron package
+          command: |
+            set -eu
+            sudo env IGNORE_OSVERSION=yes pkg install -y py312-awscli2 1password-client2
+            set +x
+            AWS_ACCESS_KEY_ID=$(op read "${EHWS_OP_ITEM}/s3AccessKey")
+            AWS_SECRET_ACCESS_KEY=$(op read "${EHWS_OP_ITEM}/s3SecretKey")
+            export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+            unset OP_SERVICE_ACCOUNT_TOKEN
+            python3.12 .circleci/upload.py
+      - store_artifacts:
+          path: upload.cms
+workflows:
+  prepare:
+    jobs:
+      - prepare-electron-upload:
+          context: ehws-1password-secrets
+          filters:
+            branches:
+              only: main
