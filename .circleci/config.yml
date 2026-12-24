@@ -12,7 +12,7 @@ jobs:
           command: |
             set -eu
             uname -srm
-            sudo -n pkg install -y ca_root_nss curl desktop-file-utils xorg-vfbserver
+            sudo -n pkg install -y ca_root_nss curl desktop-file-utils xorg-vfbserver dejavu liberation-fonts-ttf
             sh .circleci/fetch-electron.sh
             readlink /proc/self/exe >/dev/null || sudo -n mount -t procfs procfs /proc
       - run:

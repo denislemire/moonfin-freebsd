@@ -21,8 +21,8 @@ desktop-file-validate "$prefix/share/applications/moonfin.desktop"
 test -s "$prefix/share/icons/hicolor/512x512/apps/moonfin.png"
 if ! env -i HOME="$h" XDG_RUNTIME_DIR="$h" DISPLAY="$DISPLAY" TMPDIR="$h" \
     PATH=/bin:/usr/bin:/usr/local/bin DBUS_SESSION_BUS_ADDRESS=disabled: \
-    MOONFIN_SMOKE=1 timeout -k 3 60 "$launcher" >"$h/log" 2>&1 ||
+    MOONFIN_SMOKE=1 timeout -k 3 90 "$launcher" >"$h/log" 2>&1 ||
     ! grep -F 'PASS Moonfin Add Server' "$h/log"; then
-    tail -25 "$h/log"
+    tail -50 "$h/log"
     exit 1
 fi

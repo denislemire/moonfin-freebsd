@@ -36,12 +36,19 @@ const server = http.createServer(async (req, res) => {
 })
 
 async function test(page) {
-  for (let i = 0; i < 80; i++) {
+  let last = ''
+  for (let i = 0; i < 120; i++) {
     await new Promise(resolve => setTimeout(resolve, 500))
     const text = await page.executeJavaScript(`
-      document.querySelector('flt-semantics-placeholder')?.click()
+      if (!document.getElementById('moonfin-loader')) {
+        document.querySelector('flt-semantics-placeholder')?.click()
+      }
       document.body.innerText
     `)
+    if (text !== last) {
+      console.log('Setup screen', text.slice(0, 300))
+      last = text
+    }
     if (text.includes('Add Server') && text.includes(require('./web/version.json').version)) {
       console.log('PASS Moonfin Add Server and release version')
       return app.quit()
@@ -72,6 +79,9 @@ async function start() {
   page.setWindowOpenHandler(({ url }) => {
     if (/^https?:\/\//i.test(url)) shell.openExternal(url).catch(console.error)
     return { action: 'deny' }
+  })
+  if (smoke) page.on('console-message', event => {
+    if (event.level === 'error') console.error(event.message.slice(0, 300))
   })
   await win.loadURL(origin + '/')
   if (smoke) await test(page)

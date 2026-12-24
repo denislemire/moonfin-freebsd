@@ -17,7 +17,7 @@ cat > "$tree/bin/moonfin" <<LAUNCH
 #!/bin/sh
 prefix=\$(dirname "\$(dirname "\$(realpath "\$0")")")
 if [ -n "\${DISPLAY:-}" ]; then set -- --ozone-platform=x11; else set --; fi
-if [ "\${MOONFIN_SMOKE:-}" = 1 ]; then set -- "\$@" --disable-gpu --password-store=basic; fi
+if [ "\${MOONFIN_SMOKE:-}" = 1 ]; then set -- "\$@" --lang=en-US --disable-gpu --password-store=basic; fi
 exec "$3/bin/$5" --class=moonfin "\$@" "\$prefix/libexec/moonfin/main.cjs"
 LAUNCH
 chmod 555 "$tree/bin/moonfin"
